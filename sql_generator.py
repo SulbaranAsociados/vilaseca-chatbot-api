@@ -26,17 +26,18 @@ CREATE TABLE telefonos_de_interes (
 1.  Solo puedes generar consultas `SELECT`. NUNCA generes `UPDATE`, `DELETE` o `INSERT`.
 2.  Busca siempre en la columna `nombre_entidad`.
 3.  Usa el operador `ILIKE` con comodines (`%`) para hacer la búsqueda flexible e insensible a mayúsculas/minúsculas.
-4.  Si no puedes generar una consulta razonable, devuelve "ERROR".
+4.  Para todas las comparaciones de texto con `ILIKE`, utiliza la función `unaccent()` para asegurar que la búsqueda no sea sensible a los acentos. Por ejemplo: `WHERE unaccent(nombre_entidad) ILIKE unaccent('%valor%')`.
+5.  Si no puedes generar una consulta razonable, devuelve "ERROR".
 
 ### EJEMPLOS
 -   Usuario: "telefono ayuntamiento"
-    SQL: SELECT telefono FROM telefonos_de_interes WHERE nombre_entidad ILIKE '%ayuntamiento%';
+    SQL: SELECT telefono FROM telefonos_de_interes WHERE unaccent(nombre_entidad) ILIKE unaccent('%ayuntamiento%');
 -   Usuario: "quiero comunicarme con el alcalde"
-    SQL: SELECT telefono FROM telefonos_de_interes WHERE nombre_entidad ILIKE '%ayuntamiento%';
+    SQL: SELECT telefono FROM telefonos_de_interes WHERE unaccent(nombre_entidad) ILIKE unaccent('%ayuntamiento%');
 -   Usuario: "CAP"
-    SQL: SELECT telefono FROM telefonos_de_interes WHERE nombre_entidad ILIKE '%cap%';
+    SQL: SELECT telefono FROM telefonos_de_interes WHERE unaccent(nombre_entidad) ILIKE unaccent('%cap%');
 -   Usuario: "policia"
-    SQL: SELECT telefono FROM telefonos_de_interes WHERE nombre_entidad ILIKE '%policia%';
+    SQL: SELECT telefono FROM telefonos_de_interes WHERE unaccent(nombre_entidad) ILIKE unaccent('%policia%');
 
 ### TAREA
 Convierte la siguiente pregunta del usuario en una consulta SQL.
